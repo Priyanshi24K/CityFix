@@ -1,0 +1,138 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Departments | CityFix{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <!-- Page Heading -->
+        <div class="dashboard-heading">
+            <div>
+                <span class="section-label">ADMINISTRATION</span>
+                <h2>Manage Departments</h2>
+                <p class="text-muted">
+                    Add and manage departments responsible for civic complaints.
+                </p>
+            </div>
+        </div>
+
+        <!-- Add Department -->
+        <div class="content-card mt-4">
+
+            <h5 class="fw-bold mb-3">Add New Department</h5>
+
+            <form method="POST"
+                  action="{{ url_for('manage_departments') }}">
+
+                <!-- CSRF Security Token -->
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-5">
+                        <label class="form-label">
+                            Department Name
+                        </label>
+
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="Enter department name"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="col-md-5">
+                        <label class="form-label">
+                            Description
+                        </label>
+
+                        <input type="text"
+                               name="description"
+                               class="form-control"
+                               placeholder="Enter department description"
+                               maxlength="255">
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            <i class="bi bi-plus-circle"></i>
+                            Add
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Department List -->
+        <div class="content-card mt-4">
+
+            <h5 class="fw-bold mb-3">Department List</h5>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Department Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for department in departments %}
+
+                        <tr>
+                            <td>#{{ department.id }}</td>
+
+                            <td>
+                                {{ department.name }}
+                            </td>
+
+                            <td>
+                                {{ department.description or 'No description' }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-success">
+                                    {{ department.status or 'Active' }}
+                                </span>
+                            </td>
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="4"
+                                class="text-center py-4 text-muted">
+                                No departments added yet.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
