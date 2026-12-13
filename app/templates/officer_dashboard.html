@@ -1,0 +1,167 @@
+
+{% extends "base.html" %}
+
+{% block title %}Officer Dashboard | CityFix{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <!-- Dashboard Heading -->
+        <div class="dashboard-heading d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+                <span class="section-label">OFFICER PORTAL</span>
+                <h2>Officer Dashboard</h2>
+                <p class="text-muted">
+                    View and monitor complaints assigned to you.
+                </p>
+            </div>
+
+            <!-- Secure Logout Form -->
+            <form action="{{ url_for('logout') }}" method="POST" class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <button type="submit" class="btn btn-outline-danger">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+            </form>
+
+        </div>
+
+        <!-- Statistics -->
+        <div class="row g-3 mt-3">
+
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-stat">
+                    <div class="stat-icon blue">
+                        <i class="bi bi-files"></i>
+                    </div>
+                    <h3>{{ total_complaints }}</h3>
+                    <p>Total Assigned</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-stat">
+                    <div class="stat-icon orange">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <h3>{{ pending_complaints }}</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-stat">
+                    <div class="stat-icon purple">
+                        <i class="bi bi-arrow-repeat"></i>
+                    </div>
+                    <h3>{{ in_progress_complaints }}</h3>
+                    <p>In Progress</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-stat">
+                    <div class="stat-icon green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <h3>{{ resolved_complaints }}</h3>
+                    <p>Resolved</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Assigned Complaints -->
+        <div class="content-card mt-4">
+
+            <h5 class="fw-bold mb-3">My Assigned Complaints</h5>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Complaint Title</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Department</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for complaint in complaints %}
+
+                        <tr>
+                            <td>#{{ complaint.id }}</td>
+
+                            <td>{{ complaint.title }}</td>
+
+                            <td>{{ complaint.category }}</td>
+
+                            <td>{{ complaint.location }}</td>
+
+                            <td>
+                                {{ complaint.department_name or 'Not Assigned' }}
+                            </td>
+
+                            <td>{{ complaint.priority }}</td>
+
+                            <td>
+                                {% if complaint.status == 'Resolved' %}
+                                    <span class="badge bg-success">
+                                        Resolved
+                                    </span>
+                                {% elif complaint.status == 'In Progress' %}
+                                    <span class="badge bg-primary">
+                                        In Progress
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{{ url_for('officer_complaint_details', complaint_id=complaint.id) }}"
+                                   class="btn btn-sm btn-primary">
+                                    <i class="bi bi-eye"></i>
+                                    View Details
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="8"
+                                class="text-center py-4 text-muted">
+                                No complaints have been assigned to you yet.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
